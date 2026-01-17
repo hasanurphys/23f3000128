@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analog Filter Design Web App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+<h1>Analog Filter Design</h1>
+
+<div class="container">
+  <div class="controls">
+    <label>Filter Type</label>
+    <select id="filterType">
+      <option value="lp">Low Pass</option>
+      <option value="hp">High Pass</option>
+      <option value="bp">Band Pass</option>
+    </select>
+
+    <label>Approximation</label>
+    <select id="approxType">
+      <option value="butter">Butterworth</option>
+      <option value="cheby">Chebyshev</option>
+      <option value="bessel">Bessel</option>
+    </select>
+
+    <label>Order (n)</label>
+    <input type="number" id="order" value="n" min="n">
+
+    <label>Cutoff Frequency (Hz)</label>
+    <input type="number" id="fc" value="n">
+
+    <label>Ripple (dB) – Chebyshev</label>
+    <input type="number" id="ripple" value="n">
+
+    <label>Attenuation (dB)</label>
+    <input type="number" id="atten" value="n">
+
+    <button onclick="designFilter()">Design Filter</button>
+  </div>
+
+  <div class="plots">
+    <div id="bodeMag"></div>
+    <div id="bodePhase"></div>
+    <div id="pzPlot"></div>
+  </div>
+</div>
+
+<h2>Suggested RLC Values (Normalized)</h2>
+<pre id="rlcOutput"></pre>
+
+<script src="script.js"></script>
+</body>
+</html>
